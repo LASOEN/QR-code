@@ -1,5 +1,5 @@
 /*
-  Fanfare QR-Kassa v1.1.2
+  Fanfare QR-Kassa v1.1.3
   Lokale EPC SCT QR-codegenerator. Geen backend, tracking, cookies,
   bankcallback of betaalbevestiging.
 */
@@ -16,7 +16,6 @@
   var qrWrap = document.getElementById('qr-svg-wrap');
   var readyAmount = document.getElementById('qr-amount');
   var readyMemo = document.getElementById('qr-memo');
-  var network = document.getElementById('network-state');
   var countdown = document.getElementById('countdown');
   var adminPanel = document.getElementById('admin-content');
   var adminMemo = document.getElementById('admin-default-memo');
@@ -237,10 +236,6 @@
     window.scrollTo({top: 0, behavior: auto ? 'auto' : 'smooth'});
   }
 
-  function showNetwork() {
-    network.textContent = navigator.onLine ? '● App werkt ook offline na installatie' : '● Offline modus actief';
-  }
-
   function openAdmin() {
     stopAutoReset();
     adminMemo.value = settings.defaultMemo;
@@ -341,9 +336,6 @@
     });
     document.getElementById('admin-close').addEventListener('click', function () { closeAdmin(true); });
     document.getElementById('admin-save').addEventListener('click', saveAdmin);
-    window.addEventListener('online', showNetwork);
-    window.addEventListener('offline', showNetwork);
-    showNetwork();
     clearQr();
     initializePwa();
   }
