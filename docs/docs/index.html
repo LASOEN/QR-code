@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#13264a">
+  <meta name="description" content="Offline SEPA QR-kassa voor Koninklijke Fanfare Nut en Vermaak Maldegem.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Fanfare QR-Kassa">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <title>QR-Kassa · Nut en Vermaak</title>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <div class="brandmark" aria-hidden="true">♪</div>
+      <div class="brandtext">
+        <div class="eyebrow">KONINKLIJKE FANFARE EN DRUMBAND</div>
+        <h1>Nut en Vermaak</h1>
+        <div class="subtitle">MALDEGEM <span class="dot"></span> QR-KASSA</div>
+      </div>
+      <div class="version">v<span data-version>1.1.1</span></div>
+    </header>
+
+    <main class="app-grid">
+      <section class="entry card" aria-label="Nieuwe betaling">
+        <div class="section-head compact-head">
+          <span class="step-label">01 / BETALING</span>
+          <h2>Wat wil je betalen?</h2>
+          <p>Vul het bedrag in. De QR-code verschijnt automatisch.</p>
+        </div>
+
+        <label class="field-label" for="amount">Bedrag in euro</label>
+        <div class="amount-box">
+          <span class="euro" aria-hidden="true">€</span>
+          <input id="amount" name="amount" inputmode="decimal" enterkeyhint="go" type="text" autocomplete="off" spellcheck="false" placeholder="0,00" maxlength="10" aria-describedby="amount-help" autofocus>
+          <button id="amount-go" class="amount-go" type="button" aria-label="QR-code tonen">QR <span aria-hidden="true">→</span></button>
+        </div>
+        <div id="amount-help" class="field-hint">Gebruik bijvoorbeeld 5 of 5,50.</div>
+        <div id="amount-error" class="field-error" role="alert" hidden></div>
+
+        <div class="presets" aria-label="Snelle bedragen">
+          <button class="preset" type="button" data-amount="2">€ 2</button>
+          <button class="preset" type="button" data-amount="5">€ 5</button>
+          <button class="preset" type="button" data-amount="10">€ 10</button>
+          <button class="preset" type="button" data-amount="20">€ 20</button>
+        </div>
+
+        <label class="field-label memo-label" for="memo">Mededeling bij overschrijving</label>
+        <input id="memo" class="memo-input" name="memo" type="text" autocomplete="off" maxlength="140" aria-describedby="memo-hint">
+        <div class="memo-bottom"><span id="memo-hint">Standaard: basisomschrijving + datum. Vrij aanpasbaar voor deze betaling.</span><span id="memo-count" aria-live="off">0 / 140</span></div>
+        <div id="memo-error" class="field-error" role="alert" hidden></div>
+
+        <div class="network-row">
+          <span class="network-state" id="network-state">● Offline beschikbaar</span>
+        </div>
+      </section>
+
+      <section class="result card" aria-label="QR-code betaling" id="qr-panel">
+        <div class="section-head qr-head result-head">
+          <div class="result-title">
+            <span class="step-label">02 / SCANNEN</span>
+            <h2>Scan met je bankapp</h2>
+            <p>Controleer bedrag en mededeling voor je bevestigt.</p>
+          </div>
+          <div class="result-actions">
+            <button class="new-payment reset-action" type="button"><span aria-hidden="true">↻</span> Nieuwe betaling</button>
+            <span class="countdown" id="countdown" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div id="qr-empty" class="qr-empty">
+          <div class="empty-symbol" aria-hidden="true"><span>▧</span></div>
+          <strong>Je QR-code komt hier</strong>
+          <p>Vul een bedrag in om te beginnen.</p>
+        </div>
+
+        <div id="qr-ready" hidden>
+          <div class="qr-stage"><div id="qr-svg-wrap" class="qr-svg-wrap" aria-live="off"></div></div>
+          <div class="qr-summary">
+            <div class="qr-amount" id="qr-amount"></div>
+            <div class="qr-memo" id="qr-memo"></div>
+          </div>
+        </div>
+
+        <div class="payment-info">
+          <div class="payment-info-head">REKENINGGEGEVENS</div>
+          <div class="pair"><span>Begunstigde</span><strong id="beneficiary">Koninklijke Fanfare Nut en Vermaak</strong></div>
+          <div class="pair"><span>IBAN</span><strong class="iban" id="iban">BE34 7373 0730 0790</strong></div>
+        </div>
+        <div class="notice"><span aria-hidden="true">ⓘ</span><span>Geen terugkoppeling van de bank. <strong>Scannen betekent niet dat er betaald is.</strong></span></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Lokale QR-codegenerator · zonder betalende provider</span>
+      <div class="footer-actions">
+        <button type="button" class="footer-link" id="help-toggle" aria-expanded="false" aria-controls="help-content">Hoe werkt dit?</button>
+        <button type="button" class="footer-link admin-link" id="admin-toggle" aria-expanded="false" aria-controls="admin-content">Beheer</button>
+      </div>
+    </footer>
+
+    <section id="help-content" class="help card" hidden>
+      <h3>Gebruik aan de bar</h3>
+      <p>1. Typ het bedrag. 2. Pas eventueel de mededeling aan. 3. Laat de klant de code scannen. 4. De klant bevestigt zelf de overschrijving. De app keert automatisch terug naar een nieuwe betaling na de ingestelde tijd.</p>
+      <p>Dit is een EPC/SEPA-QR-code, geen Bancontact/Payconiq/Wero-code. Niet elke bankapp ondersteunt dit formaat.</p>
+    </section>
+
+    <section id="admin-content" class="admin card" hidden>
+      <div class="admin-head">
+        <div><span class="step-label">BEHEER</span><h3>Instellingen van deze telefoon</h3></div>
+        <button type="button" class="admin-close" id="admin-close" aria-label="Beheer sluiten">×</button>
+      </div>
+      <p class="admin-note">Deze instellingen worden lokaal op deze smartphone bewaard en blijven behouden na een app-update.</p>
+      <label class="field-label" for="admin-default-memo">Basis van de standaardmededeling</label>
+      <input id="admin-default-memo" class="memo-input" type="text" maxlength="120" autocomplete="off">
+      <div class="field-hint">De datum wordt automatisch toegevoegd als JJJJMMDD, bv. Barontvangst 20261127.</div>
+      <label class="field-label admin-time-label" for="admin-reset-seconds">Automatisch nieuwe betaling na</label>
+      <div class="seconds-row"><input id="admin-reset-seconds" type="number" min="0" max="600" step="1" inputmode="numeric"><span>seconden</span></div>
+      <div class="field-hint">Standaard 30 s. Vul 0 in om automatisch resetten uit te schakelen.</div>
+      <div id="admin-error" class="field-error" role="alert" hidden></div>
+      <div class="admin-buttons"><button type="button" id="admin-save" class="save-settings">Instellingen opslaan</button></div>
+    </section>
+
+    <div id="update-banner" class="update-banner" hidden><span>Nieuwe appversie wordt geladen.</span></div>
+  </div>
+  <script src="assets/config.js"></script>
+  <script src="assets/qr-vendor.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

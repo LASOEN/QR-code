@@ -1,0 +1,24 @@
+FANFARE QR-KASSA v1.1.1 - CONTROLES
+=====================================
+Datum controle: 27 november 2026
+
+Gecontroleerd:
+- JavaScript syntaxis: OK
+- Versienummer config.js: 1.1.1
+- Versienummer version.json: 1.1.1
+- Offline cache sw.js: fanfare-qr-kassa-1.1.1
+- Begunstigde ongewijzigd: KONINKLIJKE FANFARE NUT EN VERMAAK
+- IBAN ongewijzigd: BE34 7373 0730 0790
+- Fabrieksbasisomschrijving ongewijzigd: Barontvangst
+- Standaardmededeling blijft basis + JJJJMMDD
+- Bedragveld bevat enterkeyhint=go
+- Handmatig Enter/Ga gebruikt dezelfde QR-scrollactie als QR ->
+- Vaste QR -> knop naast bedrag als fallback voor oudere Android-toetsenborden
+- Snelle knoppen EUR 2/5/10/20 blijven automatisch naar QR scrollen
+- Automatische reset en beheerinstellingen uit v1.1.0 blijven behouden
+- Bestaande GitHub Pages URL blijft: https://lasoen.github.io/QR-code/
+
+Praktijktest aanbevolen:
+- Test op de Galaxy S8 of het Samsung-toetsenbord de Ga-toets rechtstreeks toont.
+- Als Samsung die toets toch niet toont, is QR -> de gegarandeerde een-tik fallback zonder eerst het toetsenbord te moeten sluiten.
+- Een EPC/SEPA QR-scan is geen automatische betalingsbevestiging.

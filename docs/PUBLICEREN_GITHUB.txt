@@ -1,0 +1,31 @@
+FANFARE QR-KASSA v1.1.1 - NIEUWE VERSIE PUBLICEREN OP GITHUB
+================================================================
+
+Bestaande app-link blijft exact dezelfde:
+https://lasoen.github.io/QR-code/
+
+JE HOEFT GEEN NIEUWE LINK OF NIEUWE SNELKOPPELING TE MAKEN.
+
+Eenvoudigste methode via de GitHub-website:
+1. Open https://github.com/LASOEN/QR-code
+2. Open de map docs.
+3. Kies Add file -> Upload files.
+4. Open op je pc in dit pakket de map docs.
+5. Sleep ALLE inhoud van die docs-map naar GitHub, dus ook de map assets.
+6. Bevestig dat de bestaande bestanden met dezelfde namen vervangen worden.
+7. Onderaan klik je Commit changes.
+8. Settings -> Pages hoef je NIET opnieuw te veranderen: main + /docs blijft behouden.
+9. Open daarna de bestaande link https://lasoen.github.io/QR-code/
+10. Controleer dat rechtsboven v1.1.1 staat.
+11. Open de app op elke vaste telefoon eenmaal terwijl internet beschikbaar is.
+12. Sluit de app volledig en open de bestaande beginscherm-snelkoppeling opnieuw.
+13. Test daarna in vliegtuigmodus.
+
+Als je lokale map al via Git aan GitHub gekoppeld is, kun je in plaats daarvan
+gewoon dubbelklikken op 03_PUBLICEREN.bat.
+
+Belangrijk:
+- De bankgegevens zijn ongewijzigd.
+- Beheerinstellingen worden lokaal op elke telefoon opgeslagen.
+- De standaardmededeling wordt basis + datum, bv. Barontvangst 20261127.
+- De gebruiker kan die mededeling per betaling wijzigen.

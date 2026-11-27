@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Fanfare QR-Kassa - Nut en Vermaak",
+  "short_name": "QR-Kassa",
+  "description": "Offline EPC/SEPA QR-betalen aan de bar van de Koninklijke Fanfare Nut en Vermaak",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f5fa",
+  "theme_color": "#13264a",
+  "lang": "nl-BE",
+  "icons": [
+    {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
