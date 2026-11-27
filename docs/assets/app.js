@@ -1,5 +1,5 @@
 /*
-  Fanfare QR-Kassa v1.1.0
+  Fanfare QR-Kassa v1.1.1
   Lokale EPC SCT QR-codegenerator. Geen backend, tracking, cookies,
   bankcallback of betaalbevestiging.
 */
@@ -213,6 +213,21 @@
     }
   }
 
+  function showQrAfterManualEntry() {
+    updateQr();
+    if (qrReady.hidden) {
+      amount.focus();
+      return false;
+    }
+    amount.blur();
+    /* Geef de mobiele browser een ogenblik om het scherm na het sluiten
+       van het softwaretoetsenbord opnieuw te berekenen. */
+    setTimeout(function () {
+      document.getElementById('qr-panel').scrollIntoView({behavior: 'smooth', block: 'start'});
+    }, 80);
+    return true;
+  }
+
   function resetPayment(auto) {
     stopAutoReset();
     amount.value = '';
@@ -300,9 +315,12 @@
     memo.addEventListener('input', updateQr);
     amount.addEventListener('keydown', function (ev) {
       if (ev.key === 'Enter') {
-        ev.preventDefault(); amount.blur();
-        if (!qrReady.hidden) document.getElementById('qr-panel').scrollIntoView({behavior: 'smooth', block: 'start'});
+        ev.preventDefault();
+        showQrAfterManualEntry();
       }
+    });
+    document.getElementById('amount-go').addEventListener('click', function () {
+      showQrAfterManualEntry();
     });
     memo.addEventListener('keydown', function (ev) {
       if (ev.key === 'Enter') {
@@ -344,6 +362,7 @@
     validIban: validIban,
     loadSettings: loadSettings,
     localDateStamp: localDateStamp,
-    defaultPaymentMemo: defaultPaymentMemo
+    defaultPaymentMemo: defaultPaymentMemo,
+    showQrAfterManualEntry: showQrAfterManualEntry
   };
 })();

@@ -23,7 +23,7 @@
         <h1>Nut en Vermaak</h1>
         <div class="subtitle">MALDEGEM <span class="dot"></span> QR-KASSA</div>
       </div>
-      <div class="version">v<span data-version>1.1.0</span></div>
+      <div class="version">v<span data-version>1.1.1</span></div>
     </header>
 
     <main class="app-grid">
@@ -37,7 +37,8 @@
         <label class="field-label" for="amount">Bedrag in euro</label>
         <div class="amount-box">
           <span class="euro" aria-hidden="true">€</span>
-          <input id="amount" name="amount" inputmode="decimal" type="text" autocomplete="off" spellcheck="false" placeholder="0,00" maxlength="10" aria-describedby="amount-help" autofocus>
+          <input id="amount" name="amount" inputmode="decimal" enterkeyhint="go" type="text" autocomplete="off" spellcheck="false" placeholder="0,00" maxlength="10" aria-describedby="amount-help" autofocus>
+          <button id="amount-go" class="amount-go" type="button" aria-label="QR-code tonen">QR <span aria-hidden="true">→</span></button>
         </div>
         <div id="amount-help" class="field-hint">Gebruik bijvoorbeeld 5 of 5,50.</div>
         <div id="amount-error" class="field-error" role="alert" hidden></div>
