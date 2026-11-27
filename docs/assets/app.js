@@ -1,5 +1,5 @@
 /*
-  Fanfare QR-Kassa v1.1.1
+  Fanfare QR-Kassa v1.1.2
   Lokale EPC SCT QR-codegenerator. Geen backend, tracking, cookies,
   bankcallback of betaalbevestiging.
 */
@@ -327,13 +327,6 @@
         ev.preventDefault(); memo.blur();
         if (!qrReady.hidden) document.getElementById('qr-panel').scrollIntoView({behavior: 'smooth', block: 'start'});
       }
-    });
-    document.querySelectorAll('.preset').forEach(function (button) {
-      button.addEventListener('click', function () {
-        amount.value = button.dataset.amount;
-        updateQr();
-        document.getElementById('qr-panel').scrollIntoView({behavior: 'smooth', block: 'start'});
-      });
     });
     document.querySelectorAll('.reset-action').forEach(function (button) {
       button.addEventListener('click', function () { resetPayment(false); });

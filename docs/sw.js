@@ -1,5 +1,5 @@
 /* VERSION MUST CHANGE with each release to refresh the offline cache. */
-const CACHE_NAME = 'fanfare-qr-kassa-1.1.1';
+const CACHE_NAME = 'fanfare-qr-kassa-1.1.2';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './assets/style.css', './assets/config.js', './assets/qr-vendor.js',
